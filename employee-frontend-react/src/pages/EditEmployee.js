@@ -12,7 +12,7 @@ function EditEmployee() {
     name: "",
     email: "",
     department: "",
-    salary: ""
+    salary: "",
   });
 
   useEffect(() => {
@@ -27,6 +27,7 @@ function EditEmployee() {
         setEmployee(res.data);
       } catch (err) {
         console.log(err);
+        alert("Failed to fetch employee details");
       }
     };
 
@@ -49,9 +50,12 @@ function EditEmployee() {
       });
 
       alert("Employee updated successfully");
-      navigate("/hr");
+
+      // Redirect to Admin Dashboard
+      navigate("/admin");
     } catch (err) {
       console.log(err);
+      alert("Update failed");
     }
   };
 
@@ -59,45 +63,62 @@ function EditEmployee() {
     <div style={{ padding: "20px" }}>
       <h2>Edit Employee</h2>
 
-      <input
-        name="name"
-        value={employee.name}
-        onChange={handleChange}
-        placeholder="Name"
-      />
-      <br /><br />
+      <div style={{ marginBottom: "15px" }}>
+        <label>Name</label>
+        <br />
+        <input
+          type="text"
+          name="name"
+          value={employee.name}
+          onChange={handleChange}
+          style={{ width: "300px", padding: "8px" }}
+        />
+      </div>
 
-      <input
-        name="email"
-        value={employee.email}
-        onChange={handleChange}
-        placeholder="Email"
-      />
-      <br /><br />
+      <div style={{ marginBottom: "15px" }}>
+        <label>Email</label>
+        <br />
+        <input
+          type="email"
+          name="email"
+          value={employee.email}
+          onChange={handleChange}
+          style={{ width: "300px", padding: "8px" }}
+        />
+      </div>
 
-      <input
-        name="department"
-        value={employee.department}
-        onChange={handleChange}
-        placeholder="Department"
-      />
-      <br /><br />
+      <div style={{ marginBottom: "15px" }}>
+        <label>Department</label>
+        <br />
+        <input
+          type="text"
+          name="department"
+          value={employee.department}
+          onChange={handleChange}
+          style={{ width: "300px", padding: "8px" }}
+        />
+      </div>
 
-      <input
-        name="salary"
-        value={employee.salary}
-        onChange={handleChange}
-        placeholder="Salary"
-      />
-      <br /><br />
+      <div style={{ marginBottom: "15px" }}>
+        <label>Salary</label>
+        <br />
+        <input
+          type="number"
+          name="salary"
+          value={employee.salary}
+          onChange={handleChange}
+          style={{ width: "300px", padding: "8px" }}
+        />
+      </div>
 
       <button
         onClick={handleUpdate}
         style={{
-          background: "green",
-          color: "white",
-          padding: "8px 12px",
+          backgroundColor: "#007bff",
+          color: "#fff",
+          padding: "10px 20px",
           border: "none",
+          borderRadius: "5px",
           cursor: "pointer",
         }}
       >
